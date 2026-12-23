@@ -65,6 +65,8 @@ def probe(name, *args, timeout=6):
 
 
 def package(name):
+    if getattr(sys,"frozen",False) and name=="PyCOLMAP":
+        return False, "Available in the separate Python installation with the features extra."
     module, low, high, extra = PACKAGES[name]
     try:
         import_module(module)
@@ -143,6 +145,11 @@ def describe(report):
             lines.append(f"                        {item['path']}")
     for role, info in report["storage"].items():
         lines.append(f"{role}   {info['free_bytes']/2**30:.1f} GiB free   {info['path']}")
+    if getattr(sys,"frozen",False):
+        return "\n".join(lines + report["issues"] + ["",
+            "This application includes its own Python and scientific libraries.",
+            "External programs are optional for the demo. Install them separately for advanced tasks.",
+            "GPU checks cover NVIDIA hardware only."])
     if not all(report["checks"][k]["ok"] for k in CORE):
         lines += ["", "From the source folder, use the same Python environment to install the core:",
                   "python -m pip install ."]

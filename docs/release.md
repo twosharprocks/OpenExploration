@@ -1,8 +1,10 @@
-# Experimental alpha 0.2.0a12
+# Experimental alpha 0.2.0a14
 
 OpenExploration is a local toolkit for turning observations into reviewable cave maps and 3D models. CaveFlow is its Python application. The source is available under the [MIT licence](../LICENSE). The [first run](../README.md#first-run) uses synthetic observations. No field data, cloud account or AI service is required.
 
 ## Try it in one session
+
+Open **Explore demo cave** in the [desktop application](standalone.md). Save a project and try **HTML viewer** and **Design map**. See the [presentation guide](presentation.md) for print proofs, command-line reproduction and details to keep private.
 
 1. Build the synthetic loop and relief with the [alpha checklist](alpha.md). Inspect a plan, elevation and 3D model. Find the intentional opening.
 2. Start the [desktop](desktop.md). In Match points, practise placing a feature in several photographs. Inspect an alternative view and reject a bad match. Check what happens to the independent residuals.

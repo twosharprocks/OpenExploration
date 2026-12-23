@@ -114,7 +114,8 @@ def _export(kind, source, dest, options, layout):
     flags = (["--metres-z-up"] if kind == "surface" else ["--limit", str(options["limit"])])
     # Use the installed command's own validation and export path in a separate interpreter.
     output = dest/"export"
-    command = [sys.executable, "-B", "-m", "caveflow", *child_flags(layout),
+    worker = ["--export-worker"] if getattr(sys,"frozen",False) else ["-B","-m","caveflow"]
+    command = [sys.executable, *worker, *child_flags(layout),
                kind, str(source), str(output), "--title", options.get("title","CaveFlow review"), *flags]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     env.pop("CAVEFLOW_CONFIG", None)
@@ -279,7 +280,7 @@ def _prepare(info, layout, fresh, reconstruction=None, *, review=False):
         old = _read(directory/"state.json")
         compatible = old["version"]==__version__ or (review and old["version"] in
                                                     ("0.2.0a5","0.2.0a6","0.2.0a7","0.2.0a8","0.2.0a9",
-                                                     "0.2.0a10","0.2.0a11"))
+                                                     "0.2.0a10","0.2.0a11","0.2.0a12","0.2.0a13"))
         if not compatible or any(old[k] != state[k] for k in ("project_sha256","snapshot","number","output")):
             raise ValueError("Project, inputs, version or storage changed.")
         if old.get("pilots")!=cfg:
@@ -323,7 +324,7 @@ def _prepare(info, layout, fresh, reconstruction=None, *, review=False):
     return state, stages, directory
 
 
-def run(info, layout=None, *, action="status", metric=None, limit=None, fresh=False, reconstruction=None,
+def run(info, layout=None, *, action="status", metric=None, limit=None, fresh=False, reconstruction=None, title=None,
         notify=lambda state, text: None, pause=lambda: False):
     """Refresh, run one stage, or continue to completion. Caller supplies a saved project."""
     from copy import deepcopy
@@ -353,6 +354,13 @@ def run(info, layout=None, *, action="status", metric=None, limit=None, fresh=Fa
         if not isinstance(confirmed,bool) or (options.get("metric") and not confirmed):
             raise ValueError("Use New run to change the confirmed PLY frame.")
         state["options"] = dict(metric=confirmed,limit=value)
+        if title is not None and (not isinstance(title,str) or not title.strip() or len(title)>80
+                                  or not title.isprintable() or title.startswith("-")):
+            raise ValueError("Use a short printable title.")
+        if options and title is not None and title!=options.get("title"):
+            raise ValueError("Use New run to change the map title.")
+        if title or options.get("title"):
+            state["options"]["title"]=title or options["title"]
         dest = Path(state["output"])
         directory.mkdir(parents=True, exist_ok=True)
         _safe(dest).mkdir(parents=True,exist_ok=True)

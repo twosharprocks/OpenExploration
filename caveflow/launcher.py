@@ -157,6 +157,8 @@ class Launcher:
         self.label(top,"Prepare a project",16,INK,True).pack(side="left")
         self.button(top,"Open project",self.open_project).pack(side="right")
         self.button(top,"New",self.new).pack(side="right",padx=8)
+        self.demo_button=self.button(top,"Explore demo cave",self.open_demo,TEAL,WHITE)
+        self.demo_button.pack(side="right",padx=5)
         card=self.frame(view)
         card.pack(fill="x",pady=12)
         self.name=tk.StringVar()
@@ -271,6 +273,13 @@ class Launcher:
         self.dirty=True
         self.invalidate()
         self.note("Unsaved project changes")
+
+    def open_demo(self):
+        if self.busy or self.guided.active:
+            self.note("Wait for the current operation before opening the example.")
+            return
+        from .tour_ui import Tour
+        self.tour=Tour(self)
 
     def show(self,key,preferred=None):
         if self.guided.active:

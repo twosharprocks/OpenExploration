@@ -31,7 +31,7 @@ class Preview:
         head=app.frame(view,PAPER)
         head.pack(fill="x",pady=(0,10))
         app.label(head,"3D preview",16,INK,True).pack(side="left")
-        app.button(head,"Processing",lambda:app.show("Processing")).pack(side="right")
+        app.button(head,"Share & map",self.present).pack(side="right")
         app.button(head,"Match points",lambda:app.show("Match points",self.items[self.list.current()]
                    if self.items and self.list.current()>=0 else None),TEAL,WHITE).pack(side="right",padx=(0,6))
         self.open=app.button(head,"Open PLY or GLB",self.browse)
@@ -120,6 +120,15 @@ class Preview:
             self.list.current(target if target is not None else max(0,len(items)-1))
             self.load(warning=warning)
         app.launch("Verifying saved results…",work,done)
+
+    def present(self):
+        if self.scene is None:
+            return self.app.error("Load a model in the preview first.")
+        try:
+            from .designer_ui import Designer
+            Designer(self.app,self.app.root,self.scene)
+        except (ValueError,ImportError) as exc:
+            self.app.error(str(exc))
 
     def browse(self):
         from tkinter.filedialog import askopenfilename

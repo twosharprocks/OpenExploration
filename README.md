@@ -1,10 +1,14 @@
 # OpenExploration • CaveFlow
 
+**New in this preview** · [Design an A2 plan or save an offline 3D viewer](docs/presentation.md) from **3D preview → Share & map**. Try the full workflow with Lantern Hall before using field material.
+
 Take survey shots, a laser export or a set of overlapping photographs through to a **3D model and a printable plan and elevation**. Work locally. No AI service, account, GIS server or paid processing software is required for the examples.
 
-**0.2.0a12 • experimental alpha • [MIT](LICENSE)**. Start with one surveyed loop or a single room. Review every fit before combining observations. Use these models and maps for documentation only. Do not use them for navigation.
+**0.2.0a14 • experimental alpha • [MIT](LICENSE)**. Start with one surveyed loop or a single room. Review every fit before combining observations. Use these models and maps for documentation only. Do not use them for navigation.
 
-**[Desktop setup and 3D preview](docs/desktop.md)** for macOS, Linux and Windows. Explore the built-in example, or select a completed stage and choose **View in 3D**. No GPU is needed for viewing.
+**[Try the standalone desktop and Lantern Hall](docs/standalone.md)**. Choose **Project → Explore demo cave** to inspect a synthetic survey, introduce a bad shot and export two maps and models. Portable builds are experimental.
+
+**[Desktop setup and 3D preview from source](docs/desktop.md)** for macOS, Linux and Windows. Explore the built-in example, or select a completed stage and choose **View in 3D**. No GPU is needed for viewing.
 
 **[Match control points](docs/matching.md)** to align rocks, stations and survey targets in two 3D datasets. Compare the original and corrected positions, test independent points and export a separate aligned copy.
 

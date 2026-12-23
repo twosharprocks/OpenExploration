@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openexploration-caveflow"
-version = "0.2.0a12"
+version = "0.2.0a14"
 description = "Local cave survey adjustment, model export and review sheets"
 readme = "README.md"
 requires-python = ">=3.11"

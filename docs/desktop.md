@@ -1,5 +1,7 @@
 # Desktop setup and 3D review
 
+If you have a [standalone build](standalone.md), extract it and open the application directly. The following setup is for Python users.
+
 Start with the extracted source ZIP and Python 3.12. These commands run locally. Only the initial package installation needs internet access. No account, cloud renderer, AI service or Blender installation is needed for the viewer.
 
 ## macOS and Linux

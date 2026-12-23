@@ -175,10 +175,15 @@ def main(argv=None):
     else:
         missing = None
         tags.configure(sub)
-    for task in ("inventory","verify","sparse","survey","surface","spans","maps"):
+    for task in ("inventory","verify","sparse","survey","surface","spans","maps","viewer","design"):
         p = sub.add_parser(task)
         p.add_argument("source",type=Path)
         p.add_argument("output",type=Path,help="new directory, or manifest file for inventory/verify")
+        if task=="viewer":
+            p.add_argument("--title",default="Cave model")
+        if task=="design":
+            p.add_argument("--recipe",type=Path,required=True)
+            p.add_argument("--metres-z-up-north",action="store_true",required=True)
         if task=="spans":
             p.add_argument("--checks", type=Path, required=True, help="Separate measured span CSV")
             p.add_argument("--limit", type=number, required=True, help="Absolute distance limit in metres")
@@ -236,6 +241,21 @@ def main(argv=None):
             from .demo import build
             from .storage import child_flags
             return build(out, main, child_flags(storage))
+        if args.task in ("viewer","design"):
+            from . import preview
+            from .storage import _local
+            _local(out)
+            if src.suffix.lower() not in (".ply",".glb"):
+                raise ValueError("Select a PLY or CaveFlow GLB")
+            scene=preview.load(("Model","file",src,None))
+            if args.task=="viewer":
+                from . import web_view
+                web_view.export(scene,out,args.title)
+            else:
+                from . import design
+                design.publish(scene,design.read(scene,args.recipe),out,confirmed=args.metres_z_up_north)
+            print(out)
+            return 0
         if args.task in ("inventory","verify"):
             files = inventory(src)
             if args.task=="inventory":

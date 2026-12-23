@@ -61,6 +61,9 @@ def load(path, model=None):
         return target
 
     cfg = json.loads(asset(path.name).read_bytes())
+    if cfg.get("format")=="caveflow-design-1":
+        cfg["region"]=str(cfg.get("north","")).capitalize()+" north"
+        cfg["section_note"]="Model intersections only" if model is not None and model[2] is not None else "Sampled points only"
     if "preset" in cfg:
         p = asset(cfg["preset"])
         preset = json.loads(p.read_bytes())
