@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openexploration-caveflow"
+version = "0.2.0a12"
+description = "Local cave survey adjustment, model export and review sheets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26,<3", "Pillow>=10,<14", "reportlab>=4,<5"]
+
+[project.optional-dependencies]
+tags = ["opencv-python-headless>=4.10,<5"]
+drift = ["pycolmap>=4.2.1,<4.3"]
+surfaces = ["pycolmap>=4.2.1,<4.3", "scipy>=1.13,<2"]
+features = ["pycolmap>=4.2.1,<4.3", "scipy>=1.13,<2", "opencv-python-headless>=4.10,<5"]
+raven = ["scipy>=1.13,<2", "lz4>=4.3,<5"]
+raven-camera = ["scipy>=1.13,<2", "lz4>=4.3,<5", "opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+caveflow = "caveflow.__main__:main"
+
+[project.gui-scripts]
+caveflow-launcher = "caveflow.launcher:main"
+
+[project.urls]
+Repository = "https://github.com/twosharprocks/OpenExploration"
+Issues = "https://github.com/twosharprocks/OpenExploration/issues"
+
+[tool.setuptools]
+packages = ["caveflow", "caveflow.blender_tools", "caveflow.samples"]
+package-dir = {"caveflow.blender_tools" = "tools", "caveflow.samples" = "examples"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"caveflow.samples" = ["shots.csv", "controls.csv"]

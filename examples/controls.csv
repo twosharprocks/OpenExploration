@@ -1,0 +1,7 @@
+id,role,x,y,z,east_m,north_m,up_m
+Rock1,fit,0,0,0,2,3,1
+Rock2,fit,2,0,0,2,7,1
+Rock3,fit,0,1,0,0,3,1
+Rock4,fit,0,0,2,2,3,5
+Rock5,check,1,2,-1,-2,5,-1
+Rock6,check,2,3,1,-4,7,3
